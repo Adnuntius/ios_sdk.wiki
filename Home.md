@@ -1,1 +1,1 @@
-Welcome to the ios_sdk wiki!
+Welcome to the Adnuntius SDK Wiki!
