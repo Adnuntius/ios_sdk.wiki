@@ -10,6 +10,6 @@ https://www.raywenderlich.com/5109-creating-a-framework-for-ios
 5. Drag and drop the AdnuntiusSDK.framework file to the General tab (Frameworks, Libraries, and Embedded Content section) of the sample project Target(s) you want to
 be able to test.
 
-These changes will make changes to your sample project but not the the AdnuntiusSDK, however if you change AdnuntiusSDK files those changes will affect the source on disk.
+These changes will make changes to your sample project but not to the AdnuntiusSDK, however if you change AdnuntiusSDK files those changes will affect the source on disk.
 
 To restore, remove the AdnuniusSDK.xcodeproj reference and drag the Carthage framework back
