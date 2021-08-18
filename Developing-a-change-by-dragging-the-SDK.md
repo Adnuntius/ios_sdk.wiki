@@ -27,4 +27,6 @@ Leave the Embed & Sign as default (I think this is really important!)
 
 Now goto to the Project menu, and click Clean Build Folder, and then Build, and if all goes well you will have a clean build, and be running the latest SDK source in your project.
 
-If it fails, the first time, try crossing your fingers, closing one eye and try again. If that fails, try restarting your computer!  Honestly, I've no clue why it sometimes does not work!!! That's MacOS for you, the worst development platform I've ever encountered!  And ive used Windows for java development which is a close second :-) 
+If it fails, the first time, try crossing your fingers, closing one eye and try again.  If that fails, try restarting your computer!  Honestly, I've no clue why it sometimes does not work.  That's XCode for you, the worst IDE I've ever encountered!
+
+Good luck!
