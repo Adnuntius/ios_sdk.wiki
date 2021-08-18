@@ -1,8 +1,15 @@
-Rather than make the change in isolation, push a change to gitlab, then in the examples, change the cart file, run `carthage update --use-xcframeworks`, its easier to actually drag the SDK project into an example project and then you can develop and test / debug the SDK from that example project.
+Rather than this workflow:
 
-Its vitally important that the SDK is not loaded into Xcode, weird stuff will happen and Xcode won't necessarily tell you what's wrong, other than some random and useless error message when build fails.
+1. Change in isolation
+2. Push a change to github
+3. Change the cart file
+4. run `carthage update --use-xcframeworks`
 
-Use the finder to select the AdnuntiusSDK.xcodeproj, and drag it onto the Frameworks section of the example project. Delete the existing AdnuntiusSDK.framework file.
+Its just easier to drag the SDK project into your project (for example an example project from ios_sdk_examples) and then you can develop and test / debug the SDK from that project.
+
+Its vitally important that the SDK is not also open in another window of Xcode!!!  Weird stuff will happen and Xcode won't necessarily tell you what's wrong, other than some random and useless error message when build fails.
+
+Use the finder to select the AdnuntiusSDK.xcodeproj, and drag it onto the Frameworks section of the project. Delete the existing AdnuntiusSDK.framework file.
 
 Click on the root project name (for example SwiftExample)
 
@@ -18,6 +25,6 @@ Click the + button in the Frameworks, Libraries, and Embedded Content section, a
 
 Leave the Embed & Sign as default (I think this is really important!)
 
-Now goto to the Project menu, and click Clean Build Folder, and then Build, and if all goes well you will have a clean build, and be running the latest SDK source in the sample project.
+Now goto to the Project menu, and click Clean Build Folder, and then Build, and if all goes well you will have a clean build, and be running the latest SDK source in your project.
 
-If it fails, the first time, try crossing your fingers, closing one eye and try again. If that fails, try restarting the laptop, honestly, I've no clue why it sometimes does not work!!! That's Macs for you, the worst development platform I've ever encountered.
+If it fails, the first time, try crossing your fingers, closing one eye and try again. If that fails, try restarting your computer!  Honestly, I've no clue why it sometimes does not work!!! That's MacOS for you, the worst development platform I've ever encountered!  And ive used Windows for java development which is a close second :-) 
