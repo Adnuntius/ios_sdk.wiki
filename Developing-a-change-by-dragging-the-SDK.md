@@ -23,7 +23,9 @@ Click the + button in the Frameworks, Libraries, and Embedded Content section, a
 
 ![Screen_Shot_2021-05-25_at_11.31.27_am](Screen_Shot_2021-05-25_at_11.31.27_am.png)
 
-Leave the Embed & Sign as default (I think this is really important!)
+Change to Embed setting to Do Not Embed
+
+![Frameworks Libraries_Embedded Content](Frameworks_Libraries_Embedded_Content.png)
 
 Now goto to the Project menu, and click Clean Build Folder, and then Build, and if all goes well you will have a clean build, and be running the latest SDK source in your project.
 
