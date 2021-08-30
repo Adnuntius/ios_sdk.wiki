@@ -1,18 +1,20 @@
-# Upgrading
-
 Sometimes its hard to add new features without causing backwards compatibility issues, this is especially true for Objective-C.
 
-## Upgrading from 1.2.X to 1.4.X or 1.5.X
+# 1.5.6 Breaking Change
+
+Inadvertently a change was made to the loadAd interface which breaks Objective-C client code only.   For XCode the default adnSdkHandler:nil is applied automatically, but unfortunately for Objective-C this did not work.    So you will need to change any calls to loadAd to add ` adnSdkHandler:nil`  For those still using the old deprecated `loadFromConfig` and `loadFromApi` you don't actually need to change anything for your code to work against the new version of the SDK.
+
+# Upgrading from 1.2.X to 1.4.X or 1.5.X
 
 Between 1.2.X and 1.4.X we had to make some breaking api changes that were unavoidable in order to provide an improved experience and a more consistent use of the SDK
 
-### Removed Api Calls
+## Removed Api Calls
 
 The loadFromScript and simplified loadFromConfig have been removed from the SDK.
 
 The loadFromApi and loadFromConfig are deprecated in version 1.5.0 and will be removed in a future release.
 
-### Updated Completion Handler
+## Updated Completion Handler
 
 Between 1.3.0 and 1.4.X we made some changes to the completion handlers that are not backwards compatible.
 
@@ -25,12 +27,12 @@ The onComplete get replaces with two new functions:
 The reason for this, is we have added new arguments to the onAdResponse, including the calculated width and height that are used by the rendered div, so you can use that to
 control any resizing of your views.
 
-### Updating from UIWebView to WKWebView
+## Updating from UIWebView to WKWebView
 
 Version 1.4.0 of the SDK is based on WkWebView instead of the deprecated UiWebView.    If you want to use the SDK with interface builder, your target iOS version must be 11, otherwise you will receive the
 dreaded `WKWebView before iOS 11.0 (NSCoding support was broken in previous versions)` error message.   If you are constructing an instance of the AdnuntiusWebView programmatically this should not be an issue.
 
-### Updating your storyboards.
+## Updating your storyboards.
 
 If you have a fairly simple story board for your ad view, you can replace the `<webview>` with `<wkWebView>` and make sure to add a `<wkWebViewConfiguration>` section as a sub element, like so:
 
@@ -41,7 +43,7 @@ If you have a fairly simple story board for your ad view, you can replace the `<
     </wkWebViewConfiguration>
 ```
 
-## Upgrading from 1.1.4 and 1.1.5
+# Upgrading from 1.1.4 and 1.1.5
 
 Unfortunately 1.2.0 is not API compatible with 1.1.4 and 1.1.5.  Version 1.2.0 was released with fairly significant upgrades to allow it to work with Objective-C and to enable applications to configure more than one ad configuration in their application.  Before because the configuration was static this was pretty much impossible.
 

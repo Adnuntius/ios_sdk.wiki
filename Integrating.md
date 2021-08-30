@@ -1,12 +1,10 @@
-# Integrating
-
-## loadAd format
+# loadAd format
 
 Only a single adUnit can be specified in the adUnits array structure, otherwise you can use any of the parameters supported by adn.js within the adUnit request.
 
 https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request
 
-## Close View from Layout
+# Close View from Layout
 
 Its now possible to close a iOS web view from an adnuntius layout via javascript.
 
@@ -27,7 +25,7 @@ func onClose(_ view: AdnuntiusAdWebView) {
 }
 ```
 
-### No Cookies support
+## No Cookies support
 
 From SDK version 1.5.0 onwards we support specifying noCookies: true or useCookies: false at the global level (not under the adUnits config)
 
@@ -41,7 +39,7 @@ let config = [
 ] as [String : Any]
 ```
 
-### Live Preview support
+## Live Preview support
 
 This is probably mostly useful for development, but if you want to force a line item / creative combo to appear in your web view, you can specify lpl and lpc parameters
 at global level (not under the adUnits config).   
@@ -58,15 +56,14 @@ let config = [
 ] as [String : Any]
 ```
 
-## Swift
+# Swift
 
 - Add WkWebView to your storyboard and create outlet
 - Configure each AdnuntiusAdWebView
 - Load the ad into the view via loadAd (loadFromConfig and loadFromApi are deprecated and will be removed soon)
 - Implement the completionHandler
 
-
-- In your `ViewController` file add header and implement the viewDidLoad method:
+In your `ViewController` file add header and implement the viewDidLoad method:
 
 ```swift
 import AdnuntiusSDK
@@ -119,7 +116,7 @@ And then load the ad of your choice using loadAd:
 
 The onNoAdResponse, onFailure and onAdResponse AdLoadCompletionHandler methods are where you can add logic to react to various outcomes of trying to load an an ad.  For instance if there are no matched ads, the onNoAdResponse will be called, and you could hide the ad view for instance.
 
-## Objective C
+# Objective C
 
 - Add WkWebView to your storyboard and create outlet
 - Declare a @property referencing the AdnuntiusAdWebView declared in the story board
