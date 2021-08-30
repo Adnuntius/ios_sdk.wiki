@@ -186,4 +186,4 @@ If not using the interface builder its important to init the adnuntius web view 
 self.adView=[[AdnuntiusAdWebView alloc] init];
 ```
 
-A future version of the SDK will fix this deficiency, but currently its something that Objective-C client code must do.
+Refer to https://github.com/Adnuntius/ios_sdk_examples/blob/master/ObjectiveCExample/ObjectiveCExample/ViewController.m for an example of using the SDK without story boards for Objective-C.
