@@ -168,6 +168,16 @@ In the ViewController m file, implement the viewDidLoad method:
 }
 ```
 
+## Code Only (No Interface Builder!) consideration
+
+If not using the interface builder its important to init the adnuntius web view before calling loadAd, something like the following is required:
+
+```
+self.adView=[[AdnuntiusAdWebView alloc] init];
+```
+
+A future version of the SDK will fix this deficiency, but currently its something that Objective-C client code must do.
+
 - Change Info.plist
 
 ```xml
