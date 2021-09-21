@@ -1,8 +1,21 @@
 # loadAd format
 
-Only a single adUnit can be specified in the adUnits array structure, otherwise you can use any of the parameters supported by adn.js within the adUnit request.
+Only a single adUnit can be specified in the adUnits array structure.   
 
-https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request
+Within the adUnits array element you can specify the following parameters:
+
+- [auId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auid) - the ad unit tag
+- [auH and auW](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh) - width
+- [kv](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh)
+- [c](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#c)
+
+The following global parameters are also supported:
+- [useCookies](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#usecookies)
+- lpl - live preview line item id
+- lpc - live preview creative id
+- [userId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#userid)
+- [sessionId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#sessionid)
+
 
 # Close View from Layout
 
