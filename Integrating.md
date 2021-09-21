@@ -5,9 +5,9 @@ Only a single adUnit can be specified in the adUnits array structure.
 Within the adUnits array element you can specify the following parameters:
 
 - [auId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auid) - the ad unit tag
-- [auH and auW](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh) - width
-- [kv](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh)
-- [c](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#c)
+- [auH and auW](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh) - initial height and width
+- [kv](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh) Key values
+- [c](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#c) Categories
 
 The following global parameters are also supported:
 - [useCookies](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#usecookies)
