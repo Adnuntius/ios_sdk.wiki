@@ -15,7 +15,7 @@ The following global parameters are also supported:
 - lpc - live preview creative id
 - [userId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#userid)
 - [sessionId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#sessionid)
-- [consentString] https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#consentstring
+- [consentString](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#consentstring)
 
 You can also specify any other parent request parameters, such as gdpr
 
