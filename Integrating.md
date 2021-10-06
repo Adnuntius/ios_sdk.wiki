@@ -9,7 +9,7 @@ Within the adUnits array element you can specify the following parameters:
 - [kv](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh) Key values
 - [c](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#c) Categories
 
-The following global parameters are also supported:
+The following parent parameters are also supported:
 - [useCookies](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#usecookies)
 - lpl - live preview line item id
 - lpc - live preview creative id
