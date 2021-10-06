@@ -15,7 +15,9 @@ The following global parameters are also supported:
 - lpc - live preview creative id
 - [userId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#userid)
 - [sessionId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#sessionid)
+- [consentString] https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#consentstring
 
+You can also specify any other parent request parameters, such as gdpr
 
 # Close View from Layout
 
@@ -64,6 +66,10 @@ let config = [
       ]
     ],
     "useCookies": false,
+    "userId": "Some user id",
+    "sessionId": "some session id",
+    "consentString": "some consent string",
+    "gdpr": "0",
     "lpl": "line item id",
     "lpc": "creative id"
 ] as [String : Any]
