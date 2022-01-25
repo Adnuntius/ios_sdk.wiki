@@ -47,7 +47,7 @@ From SDK version 1.5.0 onwards we support specifying noCookies: true or useCooki
 ```swift
 let config = [
     "adUnits": [
-          ["auId": "000000000006f450", "auW": 200, "kv": [["version": "6s"]]
+          ["auId": "000000000006f450", "auW": 200, "kv": ["version": "6s"]
       ]
     ],
     "useCookies": false
@@ -62,7 +62,7 @@ at global level (not under the adUnits config).
 ```swift
 let config = [
     "adUnits": [
-          ["auId": "000000000006f450", "auW": 200, "kv": [["version": "6s"]]
+          ["auId": "000000000006f450", "auW": 200, "kv": ["version": "6s"]
       ]
     ],
     "useCookies": false,
@@ -102,7 +102,7 @@ And then load the ad of your choice using loadAd:
         
         let config = [
             "adUnits": [
-                  ["auId": "000000000006f450", "auW": 200, "kv": [["version": "6s"]]
+                  ["auId": "000000000006f450", "auW": 200, "kv": ["version": "6s", "other": ["value", "value"2]]
               ]
             ],
             "useCookies": false
@@ -160,7 +160,7 @@ In the ViewController m file, implement the viewDidLoad method:
     NSDictionary* config = @{
         @"adUnits" : @[
                 @{
-                    @"auId":adId, @"auH":@200, @"kv": @[@{@"version" : @"X"}]
+                    @"auId":adId, @"auH":@200, @"kv": @{@"version" : @"X"}
                 }
         ],
         @"useCookies": @false
