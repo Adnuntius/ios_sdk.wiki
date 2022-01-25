@@ -1,7 +1,7 @@
 Use Carthage cli to build the AdnuntiusSDK.framework and import into your project.   Create or modify your Cartfile to include:
 
 ```
-github "Adnuntius/ios_sdk" == 1.6.0
+github "Adnuntius/ios_sdk" == 1.7.1
 ```
 
 Run `carthage update --use-xcframeworks`
