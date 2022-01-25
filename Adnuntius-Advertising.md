@@ -1,4 +1,4 @@
-# loadAd format
+## loadAd format
 
 Only a single adUnit can be specified in the adUnits array structure.   
 
@@ -19,7 +19,7 @@ The following parent parameters are also supported:
 
 You can also specify any other parent request parameters, such as gdpr
 
-# Close View from Layout
+## Close View from Layout
 
 Its now possible to close a iOS web view from an adnuntius layout via javascript.
 
@@ -75,7 +75,7 @@ let config = [
 ] as [String : Any]
 ```
 
-# Swift
+## Swift
 
 - Add WkWebView to your storyboard and create outlet
 - Configure each AdnuntiusAdWebView
@@ -135,7 +135,7 @@ And then load the ad of your choice using loadAd:
 
 The onNoAdResponse, onFailure and onAdResponse AdLoadCompletionHandler methods are where you can add logic to react to various outcomes of trying to load an an ad.  For instance if there are no matched ads, the onNoAdResponse will be called, and you could hide the ad view for instance.
 
-# Objective C
+## Objective C
 
 - Add WkWebView to your storyboard and create outlet
 - Declare a @property referencing the AdnuntiusAdWebView declared in the story board
@@ -197,12 +197,14 @@ In the ViewController m file, implement the viewDidLoad method:
     </dict>
 ```
 
-## Code Only (No Interface Builder!) consideration
+### Code Only (No Interface Builder!) consideration
 
 If not using the interface builder its important to init the adnuntius web view before calling loadAd, something like the following is required:
 
 ```
 self.adView=[[AdnuntiusAdWebView alloc] init];
 ```
+
+## Examples
 
 Refer to https://github.com/Adnuntius/ios_sdk_examples/blob/master/ObjectiveCExample/ObjectiveCExample/ViewController.m for an example of using the SDK without story boards for Objective-C.
