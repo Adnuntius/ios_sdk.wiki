@@ -31,6 +31,8 @@ To ad more than one value for a key, just call `keyValue` for each value with th
 
 - `category(_ category: String)`
 
+If you want to pass more than one category, just call the category method more than once.
+
 [Categories Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#c)
 
 #### Use Cookies
