@@ -1,23 +1,69 @@
 ## loadAd format
 
-Only a single adUnit can be specified in the adUnits array structure.   
+Starting with 1.8.0 of the SDK there is a new AdRequest object that needs to be passed  to the loadAd method.
 
-Within the adUnits array element you can specify the following parameters:
+The AdRequest object is constructed with the [auId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auid):
 
-- [auId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auid) - the ad unit tag
-- [auH and auW](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh) - initial height and width
-- [kv](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh) Key values
-- [c](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#c) Categories
+```
+let adRequest = AdRequest("000000000006f450")
+```
 
-The following parent parameters are also supported:
-- [useCookies](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#usecookies)
-- lpl - live preview line item id
-- lpc - live preview creative id
-- [userId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#userid)
-- [sessionId](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#sessionid)
-- [consentString](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#consentstring)
+### Parameters
+
+The following setter methods are available:
+
+#### Width and Height
+
+- `width(_ width: String)`
+- `height(_ height: String)`
+
+[Width and Height Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#auw-and-auh)
+
+#### Key Values
+
+- `keyValue(_ key: String, _ value: String)`
+
+[Key Value Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#kv)
+
+#### Categories
+
+- `category(_ category: String)`
+
+[Categories Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#c)
+
+#### Use Cookies
+
+- `useCookies(_ useCookies: Bool)`
+
+[Use Cookies Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#usecookies)
+
+#### User ID
+
+- `userId(_ userId: String)`
+
+[UserId Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#userid)
+
+#### Session ID
+
+- `sessionId(_ sessionId: String)`
+
+[Session ID Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#sessionid)
+
+#### Consent String
+
+- `consentString(_ constentString: String)`
+
+[Consent String Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#consentstring)
+
+#### Other Global Parameters
 
 You can also specify any other parent request parameters, such as gdpr
+
+- `globalParameter(_ key: String, _ value: String)`
+
+#### Live Preview
+
+- livePreview(_ lineItemId: String, _ creativeId: String) 
 
 ## Close View from Layout
 
@@ -42,16 +88,11 @@ func onClose(_ view: AdnuntiusAdWebView) {
 
 ## No Cookies support
 
-From SDK version 1.5.0 onwards we support specifying noCookies: true or useCookies: false at the global level (not under the adUnits config)
+We support specifying noCookies: true or useCookies: false at the global level (not under the adUnits config)
 
 ```swift
-let config = [
-    "adUnits": [
-          ["auId": "000000000006f450", "auW": 200, "kv": ["version": ["6s"]]
-      ]
-    ],
-    "useCookies": false
-] as [String : Any]
+let adRequest = AdRequest("000000000006f450")
+adRequest.useCookies(false)
 ```
 
 ## Live Preview support
@@ -60,19 +101,9 @@ This is probably mostly useful for development, but if you want to force a line 
 at global level (not under the adUnits config).   
 
 ```swift
-let config = [
-    "adUnits": [
-          ["auId": "000000000006f450", "auW": 200, "kv": ["version": ["6s"]]
-      ]
-    ],
-    "useCookies": false,
-    "userId": "Some user id",
-    "sessionId": "some session id",
-    "consentString": "some consent string",
-    "gdpr": "0",
-    "lpl": "line item id",
-    "lpc": "creative id"
-] as [String : Any]
+let adRequest = AdRequest("000000000006f450")
+adRequest.useCookies(false)
+adRequest.livePreview("line item id", "creative id")
 ```
 
 ## Swift
@@ -99,16 +130,19 @@ And then load the ad of your choice using loadAd:
 ```swift
     override func viewDidLoad() {
         super.viewDidLoad() 
-        
-        let config = [
-            "adUnits": [
-                  ["auId": "000000000006f450", "auW": 200, "kv": ["version": "6s", "other": ["value", "value"2]]
-              ]
-            ],
-            "useCookies": false
-        ] as [String : Any]
-        
-        let configResult = adView.loadAd(config, completionHandler: self)
+        adView.enableDebug(true)
+        let globalUserId = UserDefaults.standard.string(forKey: "globalUserId")!
+        let sessionId = UUID().uuidString
+
+        let adRequest = AdRequest("000000000006f450")
+        adRequest.keyValue("version", "6s")
+        adRequest.keyValue("other", "value")
+        adRequest.keyValue("other", "value2")
+        adRequest.useCookies(false)
+        adRequest.sessionId(sessionId)
+        adRequest.userId(globalUserId)
+        adRequest.width("200")
+        let configResult = adView.loadAd(adRequest, completionHandler: self)
         if !configResult {
             print("Config is wrong, check the log")
         }
@@ -155,18 +189,20 @@ In the ViewController m file, implement the viewDidLoad method:
 ```swift
     [super viewDidLoad];
 
-    NSString* adId = @"000000000006f450";
+    NSString* globalUserId = [[NSUserDefaults standardUserDefaults] stringForKey:@"globalUserId"];
+    NSLog(@"global user is %@", globalUserId);
+    
+    [self.adView enableDebug:YES];
+    NSString *sessionId = [[NSUUID UUID] UUIDString];
 
-    NSDictionary* config = @{
-        @"adUnits" : @[
-                @{
-                    @"auId":adId, @"auH":@200, @"kv": @{@"version" : @[@"X"]}
-                }
-        ],
-        @"useCookies": @false
-    };
-
-    [self.adView loadAd:config completionHandler:self];
+    AdRequest *adRequest = [[AdRequest alloc] init:@"000000000006f450"];
+    [adRequest height:@"200"];
+    [adRequest useCookies:false];
+    [adRequest userId:globalUserId];
+    [adRequest sessionId:sessionId];
+    [adRequest consentString:@"some consent string"];
+    [adRequest keyValue:@"version" :@"X"];
+    [self.adView loadAd:adRequest completionHandler:self];
 
 - (void)onNoAdResponse:(AdnuntiusAdWebView * _Nonnull)view {
     NSLog(@"No add found");
