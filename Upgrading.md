@@ -93,7 +93,7 @@ AdRequest *adRequest = [[AdRequest alloc] init:@"000000000006f450"];
 
 Inadvertently a change was made to the loadAd interface which breaks Objective-C client code only.   
 
-For XCode the default adnSdkHandler:nil is applied automatically, but unfortunately for Objective-C this did not work.  So you will need to change any calls to loadAd to add ` adnSdkHandler:nil`  
+For Swift the default adnSdkHandler:nil is applied automatically, but unfortunately for Objective-C this does not work.  You will need to change any calls to loadAd to add `adnSdkHandler:nil`  
 
 For those still using the old deprecated `loadFromConfig` and `loadFromApi` you don't actually need to change anything for your code to work against the new version of the SDK.
 
