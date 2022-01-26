@@ -102,7 +102,6 @@ at global level (not under the adUnits config).
 
 ```swift
 let adRequest = AdRequest("000000000006f450")
-adRequest.useCookies(false)
 adRequest.livePreview("line item id", "creative id")
 ```
 
