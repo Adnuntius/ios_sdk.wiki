@@ -7,7 +7,7 @@ Sometimes its hard to add new features without causing backwards compatibility i
 - The `loadFromConfig(_ config: [String: Any], completionHandler: AdLoadCompletionHandler) -> Bool` method has been removed.
 - The `loadFromApi(_ config: [String: Any], completionHandler: AdLoadCompletionHandler) -> Bool` method has been removed.
 
-## Method renamed and deprecated
+## Objective-C Only - Method renamed and deprecated
 
 The `loadAd(_ config: [String: Any], completionHandler: AdLoadCompletionHandler, adnSdkHandler: AdnSdkHandler? = nil) -> Bool` method has been renamed to `loadFromConfig(_ config: [String: Any], completionHandler: AdLoadCompletionHandler, adnSdkHandler: AdnSdkHandler? = nil) -> Bool`
 
