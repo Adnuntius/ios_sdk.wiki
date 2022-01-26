@@ -23,6 +23,8 @@ The following setter methods are available:
 
 - `keyValue(_ key: String, _ value: String)`
 
+To ad more than one value for a key, just call `keyValue` for each value with the same key.
+
 [Key Value Docs](https://docs.adnuntius.com/adnuntius-advertising/requesting-ads/intro/adn-request#kv)
 
 #### Categories
