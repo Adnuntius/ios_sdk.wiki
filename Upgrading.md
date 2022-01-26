@@ -9,7 +9,19 @@ Sometimes its hard to add new features without causing backwards compatibility i
 
 ## Objective-C Only - Method renamed and deprecated
 
-The `loadAd(_ config: [String: Any], completionHandler: AdLoadCompletionHandler, adnSdkHandler: AdnSdkHandler? = nil) -> Bool` method has been renamed to `loadFromConfig(_ config: [String: Any], completionHandler: AdLoadCompletionHandler, adnSdkHandler: AdnSdkHandler? = nil) -> Bool`
+The `loadAd` method that accepts a [String: Any] dictionary has been renamed to `loadFromConfig`
+
+The migration is very simple, from a line like this:
+
+```
+bool configResult = [self.adView loadAd:config completionHandler:self adnSdkHandler:nil];
+```
+
+To this:
+
+```
+bool configResult = [self.adView loadFromConfig:config completionHandler:self adnSdkHandler:nil];
+```
 
 ## New AdRequest config Method
 
