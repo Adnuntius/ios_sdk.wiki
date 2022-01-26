@@ -1,5 +1,79 @@
 Sometimes its hard to add new features without causing backwards compatibility issues, this is especially true for Objective-C.
 
+# 1.8.0 Breaking Change
+
+## Deprecated methods removed
+
+- The `loadFromConfig(_ config: [String: Any], completionHandler: AdLoadCompletionHandler) -> Bool` method has been removed.
+- The `loadFromApi(_ config: [String: Any], completionHandler: AdLoadCompletionHandler) -> Bool` method has been removed.
+
+## Method renamed and deprecated
+
+The `loadAd(_ config: [String: Any], completionHandler: AdLoadCompletionHandler, adnSdkHandler: AdnSdkHandler? = nil) -> Bool` method has been renamed to `loadFromConfig(_ config: [String: Any], completionHandler: AdLoadCompletionHandler, adnSdkHandler: AdnSdkHandler? = nil) -> Bool`
+
+## New AdRequest config Method
+
+The primary loadAd method now accepts a AdRequest method instead of a [String: Any] array.   To migrate your code you need to migrate your [String: Any] dictionary to an instance of AdRequest object.  Below are some samples of the migration.
+
+### Swift
+
+The deprecated dictionary format:
+
+```
+let config = [
+            "userId": globalUserId,
+            "sessionId": sessionId,
+            "adUnits": [
+                   [
+                    "auId": "000000000006f450"  , "kv": ["version": ["6s", "X"]]
+                   ]
+            ],
+            "useCookies": false
+        ] as [String : Any]
+```
+
+Gets converted to AdRequest:
+
+```
+let adRequest = AdRequest("000000000006f450")
+adRequest.sessionId(sessionId)
+adRequest.userId(globalUserId)
+adRequest.keyValue("version", "6s")
+adRequest.keyValue("version", "X")
+adRequest.useCookies(false)
+```
+
+### Objective-C
+
+The deprecated dictionary format:
+
+```
+NSDictionary* config = @{
+        @"adUnits" : @[
+                @{
+                    @"auId":adId, @"auH":@200, @"kv": @{@"version" : @[@"6s", @"X"]}
+                }
+        ],
+        @"useCookies": @false,
+        @"userId": globalUserId,
+        @"sessionId": sessionId,
+        @"consentString": @"some consent string"
+    };
+```
+
+Gets converted to AdRequest:
+
+```
+AdRequest *adRequest = [[AdRequest alloc] init:@"000000000006f450"];
+[adRequest height:@"480"];
+[adRequest useCookies:true];
+[adRequest userId:globalUserId];
+[adRequest sessionId:sessionId];
+[adRequest consentString:@"some consent string"];
+[adRequest keyValue:@"version" :@"6s"];
+[adRequest keyValue:@"version" :@"X"];
+```
+
 # 1.5.6 Breaking Change
 
 Inadvertently a change was made to the loadAd interface which breaks Objective-C client code only.   
