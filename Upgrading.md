@@ -25,7 +25,10 @@ bool configResult = [self.adView loadFromConfig:config completionHandler:self ad
 
 ## New AdRequest config Method
 
-The primary loadAd method now accepts a AdRequest method instead of a [String: Any] array.   To migrate your code you need to migrate your [String: Any] dictionary to an instance of AdRequest object.  Below are some samples of the migration.
+A new `loadAd` method that accepts a AdRequest method instead of a [String: Any] array.   
+To migrate your code you need to migrate your [String: Any] dictionary to an instance of AdRequest object.  
+
+See below for a sample migration for both Swift and Objective-C
 
 ### Swift
 
