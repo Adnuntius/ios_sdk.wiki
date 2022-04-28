@@ -1,5 +1,3 @@
-# Setup on a new Mac
-
 Install Xcode, and its possible when you try to Use Carthage you get this issue:
 
 ```
