@@ -12,3 +12,5 @@ xcrun: error: unable to find utility "xcodebuild", not a developer tool or in PA
 A solution is to switch to the Xcode app path like so:
 
 xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+
