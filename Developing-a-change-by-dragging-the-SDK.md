@@ -1,3 +1,9 @@
+# Swift 
+
+For Swift, just add a local swift package dependency to the ios_sdk you have checked out locally.
+
+# Carthage Only
+
 Rather than this workflow:
 
 1. Change in isolation
