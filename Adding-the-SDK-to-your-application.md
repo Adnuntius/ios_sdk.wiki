@@ -1,7 +1,11 @@
+For swift projects add the AdnuntiusSDK as a Swift package:
+
+![Swift Package](images/SwiftPackage.png)
+
 Use Carthage cli to build the AdnuntiusSDK.framework and import into your project.   Create or modify your Cartfile to include:
 
 ```
-github "Adnuntius/ios_sdk" == 1.8.2
+github "Adnuntius/ios_sdk" == 1.9.0
 ```
 
 Run `carthage update --use-xcframeworks`
