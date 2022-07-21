@@ -11,7 +11,7 @@ For Objective-C and legacy reasons, you can use carthage.
 Use Carthage cli to build the AdnuntiusSDK.framework and import into your project.   Create or modify your Cartfile to include:
 
 ```
-github "Adnuntius/ios_sdk" == 1.9.0
+github "Adnuntius/ios_sdk" == 1.9.1
 ```
 
 Run `carthage update --use-xcframeworks`
