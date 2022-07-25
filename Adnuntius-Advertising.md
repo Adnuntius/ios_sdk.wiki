@@ -113,7 +113,7 @@ adRequest.livePreview("line item id", "creative id")
 
 - Add WkWebView to your storyboard and create outlet
 - Configure each AdnuntiusAdWebView
-- Load the ad into the view via loadAd (loadFromConfig and loadFromApi are deprecated and will be removed soon)
+- Load the ad into the view via loadAd
 - Implement the completionHandler
 
 In your `ViewController` file add header and implement the viewDidLoad method:
