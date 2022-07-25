@@ -4,7 +4,7 @@ This happens because the content within any WebView can only know if it is visib
 
 We are considering ways we might make this better supported in the SDK itself, but at the moment this is something you will need to handle yourself. 
 
-One option is implementing the UIScrollViewDelegate and assign it to the UIScrollView delegate which has your AdnuntiusWebView(s) and not calling loadAd until the webview intersects with the visible scrollview.  You do this by implementing the UIScrollViewDelegate `func scrollViewDidScroll(_ scrollView: UIScrollView)`:
+One option is implementing the UIScrollViewDelegate and assign it to the UIScrollView `delegate` field which has your AdnuntiusWebView(s) and not calling loadAd until the webview intersects with the visible scrollview.  You do this by implementing the UIScrollViewDelegate `func scrollViewDidScroll(_ scrollView: UIScrollView)`:
 
 ```
 func scrollViewDidScroll(_ scrollView: UIScrollView) {
