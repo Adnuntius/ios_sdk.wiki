@@ -1,3 +1,9 @@
+## Visible and Viewable event changes in 1.10.0
+
+The way the SDK generates visible and viewable events is changing starting with SDK version 1.10.0
+
+https://github.com/Adnuntius/ios_sdk/wiki/Visible-and-Viewable-Event-Handling
+
 ## loadAd format
 
 Starting with 1.8.0 of the SDK there is a new AdRequest object that needs to be passed  to the loadAd method.
