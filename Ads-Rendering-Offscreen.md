@@ -1,0 +1,1 @@
+Please refer to [Visible and Viewable Event Handling](https://github.com/Adnuntius/ios_sdk/wiki/Visible-and-Viewable-Event-Handling)
