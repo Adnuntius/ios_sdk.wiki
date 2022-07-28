@@ -1,20 +1,45 @@
-A known issue with the Adnuntius Android SDK is if you call loadAd on an AdnuntiusWebView which is not currently visible within the viewport, the ad will render and generate viewable and visible events.
+The SDK (1.10.0 onwards) will no longer generate visible or viewable events by default.   
 
-This happens because the content within any WebView can only know if it is visible within the WebView, not whether the WebView itself is visible. So if the ad is visible within the WebView but the WebView is off-screen within the app, the ad registers a visible and/or viewable event.
+**Note:** You can restore previous behaviour by using the `loadAd` variant with the `delayViewEvents: false`.
 
-We are considering ways we might make this better supported in the SDK itself, but at the moment this is something you will need to handle yourself. 
+The reason we did this is that previously the SDK was prematurely generating these events even where the ad was not visible on the device (for instance its off screen in a scroll view)!
 
-One option is implementing the UIScrollViewDelegate and assign it to the UIScrollView `delegate` field which has your AdnuntiusWebView(s) and not calling loadAd until the webview intersects with the visible scrollview.  You do this by implementing the UIScrollViewDelegate `func scrollViewDidScroll(_ scrollView: UIScrollView)`:
+By default these viewable and visible events will only be generated where its determined the ad is visible on the screen and for viewable events at least 50% of the ad is visible.
+
+This is achieved by calling a new `updateView(_ scrollView: UIScrollView)` method on the `AdnuntiusAdWebView`.   Its important to call this function from the `onAdResponse(_ view: AdnuntiusAdWebView, _ response: AdResponseInfo)` and UIScrollViewDelegate `func scrollViewDidScroll(_ scrollView: UIScrollView)`.    
+
+Functionality has been added to support both UIScrollView and UITableViews components.  Additional use cases will be considered as they are encountered.
+
+Unfortunately there is no easy way to encapsulate this requirement completely within the SDK (If you have an idea how we might do that, open an issue we would love to make this easier to use!)
+
+## Scroll View Integration
+
+**Important:** If you have a simple application with a single ad that will always be visible as soon as the application is started, it would make more sense to just use the `delayViewEvents: false` loadAd variant.
+
+A simple example is an application with a single ad which exists within a scroll view and this ad may not be visible as soon as the application is started.
+
+You must keep a reference to the scrollView your AdnuntiusAdWebView will be displayed in as a class variable, as we will want to call updateView from the onAdResponse LoadAdHandler method.
+
+This is really only required where the ad will be visible in the application without scrolling.  The reason why it must be in the onAdResponse method, is it must be called after the ad has been rendered, so other delegate methods available particularly for ui table views are problematic.
+
+```
+func onAdResponse(_ view: AdnuntiusAdWebView, _ response: AdResponseInfo) {
+   view.updateView(scrollView!)
+}
+```
+
+You must also add it to the `scrollViewDidScroll`:
 
 ```
 func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        let container = CGRect(origin: scrollView.contentOffset, size: scrollView.frame.size)
-        if(adView.frame.intersects(container)) {
-            let adRequest = AdRequest("000000000006f450")
-            adRequest.keyValue("version", "X")
-            adView.loadAd(adRequest2, completionHandler: self, adnSdkHandler: self)
-        }
-    }
+    adView.updateView(scrollView)
+}
 ```
 
-We welcome PR for the Android and iOS SDKs which might improve support for this, currently we have no solution.
+[Table View Integration sample app is SwiftExample](https://github.com/Adnuntius/ios_sdk_examples#swiftexample)
+
+## Table View Integration
+
+The integration for table views is the same as for scroll views.  The AdnuntiusAdWebView will behave slightly differently if the `scrollView` parameter is also a UITableView, but you still integrate it the same way.
+
+[Table View Integration sample app is NewsFeedSwiftExample](https://github.com/Adnuntius/ios_sdk_examples#newsfeedswiftexample)
