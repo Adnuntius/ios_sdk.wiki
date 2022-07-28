@@ -20,7 +20,7 @@ A simple example is an application with a single ad which exists within a scroll
 
 You must keep a reference to the scrollView your AdnuntiusAdWebView will be displayed in as a class variable, as we will want to call updateView from the onAdResponse LoadAdHandler method.
 
-This is really only required where the ad will be visible in the application without scrolling.  The reason why it must be in the onAdResponse method, is it must be called after the ad has been rendered, so other delegate methods available particularly for ui table views are problematic.
+This is required only where its possible ad will be visible in the application without scrolling.  The reason why it must be in the onAdResponse method, is it must be called after the ad has been rendered, so other delegate methods available particularly for ui table views are problematic.
 
 ```
 func onAdResponse(_ view: AdnuntiusAdWebView, _ response: AdResponseInfo) {
