@@ -81,10 +81,10 @@ if (typeof parent.adnSdkHandler != "undefined") {
 }
 ```
 
-You need to extend your View Controller to implement the AdnSdkHandler and implement the corresponding onClose function:
+You need to implement the `LoadAdHandler` `onLayoutCloseView` function:
 
 ```swift
-func onClose(_ view: AdnuntiusAdWebView) {
+func onLayoutCloseView(_ view: AdnuntiusAdWebView) {
     Logger.debug("Here is close")
     // add code here to close the view
 }
@@ -114,7 +114,7 @@ adRequest.livePreview("line item id", "creative id")
 - Add WkWebView to your storyboard and create outlet
 - Configure each AdnuntiusAdWebView
 - Load the ad into the view via loadAd
-- Implement the completionHandler
+- Implement LoadAdHandler
 
 In your `ViewController` file add header and implement the viewDidLoad method:
 
@@ -133,7 +133,7 @@ And then load the ad of your choice using loadAd:
 ```swift
     override func viewDidLoad() {
         super.viewDidLoad() 
-        adView.enableDebug(true)
+        adView.logger.debug = true
         let globalUserId = UserDefaults.standard.string(forKey: "globalUserId")!
         let sessionId = UUID().uuidString
 
@@ -145,10 +145,7 @@ And then load the ad of your choice using loadAd:
         adRequest.sessionId(sessionId)
         adRequest.userId(globalUserId)
         adRequest.width("200")
-        let configResult = adView.loadAd(adRequest, completionHandler: self)
-        if !configResult {
-            print("Config is wrong, check the log")
-        }
+        adView.loadAd(adRequest, self)
     }
     
     func onNoAdResponse(_ view: AdnuntiusAdWebView) {
@@ -160,24 +157,24 @@ And then load the ad of your choice using loadAd:
 	self.adView.isHidden = true
     }
     
-    func onAdResponse(_ view: AdnuntiusAdWebView, _ width: Int, _ height: Int) {
-        print("onAdResponse: width: \(width), height: \(height)")
-	var frame = self.adView.frame
-        if (height > 0) {
-            frame.size.height = CGFloat(height)
+    func onAdResponse(_ view: AdnuntiusAdWebView, _ response: AdResponseInfo) {
+        print("onAdResponse: width: \(response.definedWidth), height: \(response.definedHeight)")
+	var frame = view.frame
+        if (response.definedHeight > 0) {
+            frame.size.height = CGFloat(response.definedHeight)
         }
-        self.adView.frame = frame
+        view.frame = frame
     }
 ```
 
-The onNoAdResponse, onFailure and onAdResponse AdLoadCompletionHandler methods are where you can add logic to react to various outcomes of trying to load an an ad.  For instance if there are no matched ads, the onNoAdResponse will be called, and you could hide the ad view for instance.
+The onNoAdResponse, onFailure and onAdResponse LoadAdHandler functions are where you can add logic to react to various outcomes of loading an ad.  For instance if there are no matched ads, the onNoAdResponse will be called, and you could hide the ad view for instance.
 
 ## Objective C
 
 - Add WkWebView to your storyboard and create outlet
 - Declare a @property referencing the AdnuntiusAdWebView declared in the story board
 - Load the ad into the view via the loadAd
-- Implement the completionHandler 
+- Implement the LoadAdHandler 
 
 In the ViewController header file import the AdnuntiusSDK swift header:
 
@@ -205,7 +202,7 @@ In the ViewController m file, implement the viewDidLoad method:
     [adRequest sessionId:sessionId];
     [adRequest consentString:@"some consent string"];
     [adRequest keyValue:@"version" :@"X"];
-    [self.adView loadAd:adRequest completionHandler:self];
+    [self.adView loadAd:adRequest :self delayViewEvents:NO];
 
 - (void)onNoAdResponse:(AdnuntiusAdWebView * _Nonnull)view {
     NSLog(@"No add found");
@@ -217,11 +214,13 @@ In the ViewController m file, implement the viewDidLoad method:
     self.adView.hidden = true;
 }
 
-- (void)onAdResponse:(AdnuntiusAdWebView * _Nonnull)view :(NSInteger)width :(NSInteger)height {    
-    if (height > 0) {
-        CGRect frame = self.adView.frame;
-        frame.size.height = height;
-        self.adView.frame = frame;
+- (void)onAdResponse:(AdnuntiusAdWebView * _Nonnull)view :(AdResponseInfo * _Nonnull)response {
+    NSLog(@"ad found, height: %1ld, width: %1ld", response.definedHeight, response.definedWidth);
+    
+    if (response.definedHeight > 0) {
+        CGRect frame = view.frame;
+        frame.size.height = response.definedHeight;
+        view.frame = frame;
     }
 }
 ```
