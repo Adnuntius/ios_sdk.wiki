@@ -16,7 +16,7 @@ Unfortunately there is no easy way to encapsulate this requirement completely wi
 
 **Important:** If you have a simple application with a single ad that will always be visible as soon as the application is started, it would make more sense to just use the `delayViewEvents: false` loadAd variant.
 
-A simple example is an application with a single ad which exists within a scroll view and this ad may not be visible as soon as the application is started.
+A simple example is an application with a one or more ads which exists within a scroll view and these ads may not be visible as soon as the application is started.
 
 You must keep a reference to the scrollView your AdnuntiusAdWebView will be displayed in as a class variable, as we will want to call updateView from the onAdResponse LoadAdHandler method.
 
